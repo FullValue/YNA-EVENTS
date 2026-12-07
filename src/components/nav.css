@@ -1,0 +1,186 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+}
+
+.nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
+  height: var(--nav-h);
+  padding-inline: var(--gutter);
+  transition:
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.nav--solid .nav__bar {
+  background: rgba(250, 247, 242, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav--open .nav__bar {
+  background: var(--ivory);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-right: auto;
+  padding-block: 0.5rem;
+}
+
+/* Monogramme officiel utilisé comme masque : teinte prune pour rester lisible en petite taille. */
+.nav__logo span {
+  display: block;
+  width: clamp(5.2rem, 7.4vw, 6.6rem);
+  aspect-ratio: 480 / 241;
+  background: var(--plum);
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
+
+.nav__links {
+  display: flex;
+  gap: clamp(1.1rem, 2.2vw, 2.2rem);
+}
+
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible,
+.nav__links a[aria-current='page'] {
+  background-size: 100% 1px;
+}
+
+.nav__toggle {
+  display: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav__burger,
+.nav__burger::before {
+  display: block;
+  width: 1.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav__burger {
+  position: relative;
+  transform: translateY(-4px);
+}
+
+.nav__burger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateY(8px);
+}
+
+.nav--open .nav__burger {
+  transform: rotate(45deg);
+}
+
+.nav--open .nav__burger::before {
+  transform: rotate(-90deg);
+}
+
+.nav__panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: calc(var(--nav-h) + 2.5rem) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  background: var(--ivory);
+  overflow-y: auto;
+}
+
+.nav__panel[hidden] {
+  display: none;
+}
+
+.nav__panel li {
+  border-bottom: 1px solid var(--line);
+  animation: panel-in 0.5s var(--ease) both;
+  animation-delay: calc(var(--i) * 60ms + 60ms);
+}
+
+.nav__panel li a {
+  display: block;
+  padding-block: 1.05rem;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 9vw, 2.9rem);
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.nav__panel li a[aria-current='page'] {
+  font-style: italic;
+  color: var(--plum);
+}
+
+.nav__panel-foot {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: stretch;
+}
+
+.nav__phone {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (max-width: 899px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: grid;
+  }
+}
+
+@media (min-width: 900px) {
+  .nav__panel {
+    display: none;
+  }
+}
