@@ -1,3 +1,4 @@
+import { accent } from '../lib/accent'
 import { cameraShots } from '../content/photography'
 
 type Props = { eyebrow: string; heading: string; intro: string }
@@ -17,7 +18,7 @@ export function PageHeader({ eyebrow, heading, intro }: Props) {
       </div>
       <div className="wrap page-head__text">
         <p className="eyebrow">{eyebrow}</p>
-        <h1>{heading}</h1>
+        <h1>{accent(heading)}</h1>
         <p className="section-intro">{intro}</p>
       </div>
     </header>

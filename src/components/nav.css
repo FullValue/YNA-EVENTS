@@ -18,10 +18,10 @@
 }
 
 .nav--solid .nav__bar {
-  background: rgba(250, 247, 242, 0.88);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  backdrop-filter: blur(14px) saturate(1.1);
-  box-shadow: 0 1px 0 var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(31, 26, 34, 0.08);
 }
 
 .nav--open .nav__bar {
@@ -55,8 +55,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: 0.98rem;
+  font-size: 0.875rem;
   font-weight: 500;
+  letter-spacing: -0.008em;
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 0 1px no-repeat;
   transition: background-size 0.35s var(--ease);
@@ -136,14 +137,15 @@
 .nav__panel li a {
   display: block;
   padding-block: 1.05rem;
-  font-family: var(--serif);
-  font-size: clamp(2.1rem, 9vw, 2.9rem);
-  line-height: 1.05;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 8vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
   text-decoration: none;
 }
 
 .nav__panel li a[aria-current='page'] {
-  font-style: italic;
   color: var(--plum);
 }
 

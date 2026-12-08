@@ -66,7 +66,7 @@ export function OfferCatalog() {
   return (
     <section className="offer-catalog" id="catalogue" aria-labelledby="offer-catalog-title">
       <div className="offer-catalog__head">
-        <h2 id="offer-catalog-title" className="section-title">Trouvez votre prestation</h2>
+        <h2 id="offer-catalog-title" className="section-title">Trouvez <em>votre prestation</em></h2>
         <div role="search" aria-label="Filtrer les prestations" className="offer-catalog__search">
           <label htmlFor="offer-catalog-search">Rechercher une prestation</label>
           <input

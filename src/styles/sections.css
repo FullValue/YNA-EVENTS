@@ -52,7 +52,7 @@
   padding: calc(var(--cap) + clamp(1rem, 4vw, 3.5rem)) 0 clamp(5rem, 10vw, 9rem);
   border-radius: 50% 50% 0 0 / var(--cap) var(--cap) 0 0;
   background: var(--ivory);
-  box-shadow: 0 -26px 70px rgba(48, 39, 51, 0.1);
+  box-shadow: 0 -20px 60px rgba(31, 26, 34, 0.08);
 }
 
 .prestations__garland {
@@ -143,10 +143,12 @@
 }
 
 .occasions__title {
-  max-width: 15ch;
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 2.7vw, 2.5rem);
-  line-height: 1.08;
+  max-width: 16ch;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .occasions__list li {
@@ -155,9 +157,11 @@
   align-items: baseline;
   padding: clamp(1rem, 2vw, 1.55rem) 0;
   border-bottom: 1px solid var(--line);
-  font-family: var(--serif);
-  font-size: clamp(1.55rem, 3.1vw, 2.7rem);
-  line-height: 1.08;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 .occasions__list li:first-child {
@@ -175,7 +179,7 @@
 /* ---------- Réalisations ---------- */
 .works {
   padding: clamp(5rem, 10vw, 9rem) 0 clamp(6rem, 12vw, 11rem);
-  background: linear-gradient(var(--ivory), #f4ede4);
+  background: var(--white);
 }
 
 .works__list {
@@ -323,7 +327,7 @@
 .rental {
   position: relative;
   padding: clamp(5rem, 10vw, 9rem) 0 clamp(9rem, 17vw, 15rem);
-  background: var(--champagne);
+  background: var(--white);
 }
 
 .rental__grid {
@@ -368,17 +372,19 @@
 }
 
 .rental__cta p {
-  max-width: 34ch;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  line-height: 1.16;
+  max-width: 36ch;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.22;
+  letter-spacing: -0.026em;
 }
 
 /* ---------- Contact ---------- */
 .contact {
   position: relative;
   padding: clamp(6rem, 12vw, 10rem) 0 clamp(4.5rem, 9vw, 8rem);
-  background: linear-gradient(var(--champagne), #d3c8dc 46%, var(--mauve));
+  background: var(--white);
 }
 
 .contact--page {
@@ -411,7 +417,7 @@
   justify-items: center;
   gap: 1.25rem;
   padding: clamp(6rem, 17vw, 11.5rem) clamp(1.4rem, 6vw, 5rem) clamp(2.5rem, 6vw, 4.5rem);
-  background: var(--ivory);
+  background: var(--tint);
   text-align: center;
 }
 
@@ -667,7 +673,9 @@
   min-height: min(78vh, 46rem);
   padding: calc(var(--nav-h) + 3rem) 0 clamp(3rem, 7vw, 5.5rem);
   overflow: hidden;
-  background: linear-gradient(105deg, #e7dbcc, #f3eadd 60%, #efe5d8);
+  background:
+    radial-gradient(ellipse 58% 90% at 84% 100%, rgba(183, 170, 197, 0.24), rgba(183, 170, 197, 0) 72%),
+    var(--white);
 }
 
 .page-head__text {
@@ -679,7 +687,7 @@
 
 .page-head h1 {
   max-width: 11ch;
-  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
   line-height: 0.96;
   letter-spacing: -0.02em;
 }

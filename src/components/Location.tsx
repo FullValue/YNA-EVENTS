@@ -1,3 +1,4 @@
+import { accent } from '../lib/accent'
 import { rentalPhotos } from '../content/photography'
 import { location } from '../content/site'
 import { QuoteLink } from './QuoteLink'
@@ -16,7 +17,7 @@ export function Location({ variant }: Props) {
               {location.eyebrow}
             </p>
             <h2 id="location-title" className="section-title" data-reveal="rise">
-              {location.title}
+              {accent(location.title)}
             </h2>
           </header>
         )}

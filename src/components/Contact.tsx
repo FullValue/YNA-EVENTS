@@ -1,3 +1,4 @@
+import { accent } from '../lib/accent'
 import { contact, images, links } from '../content/site'
 import { QuoteLink } from './QuoteLink'
 
@@ -38,7 +39,7 @@ export function Contact({ variant = 'section' }: Props) {
               {contact.eyebrow}
             </p>
             <H id="contact-title" className="section-title" data-reveal="rise">
-              {contact.title}
+              {accent(contact.title)}
             </H>
             <p className="contact__text" data-reveal="rise">
               {contact.text}

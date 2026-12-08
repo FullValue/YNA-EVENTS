@@ -46,7 +46,7 @@ export const pages = {
     description:
       'Trouvez une prestation pour votre événement : wedding planner, mascottes, châteaux gonflables, candy bar, décoration, fleurs et location de matériel.',
     eyebrow: 'Prestations',
-    heading: 'De l’idée à l’installation.',
+    heading: 'De l’idée à *l’installation.*',
     intro: 'Mariage, fête privée ou événement professionnel, choisissez une prestation ou confiez-nous l’organisation de votre réception.',
   },
   realisations: {
@@ -54,7 +54,7 @@ export const pages = {
     description:
       'Décors à thème, anniversaire de mariage, réception à domicile, palettes et inspirations : découvrez les univers imaginés par YNA Events.',
     eyebrow: 'Réalisations',
-    heading: 'Cinq décors, cinq univers.',
+    heading: 'Cinq décors, *cinq univers.*',
     intro: 'Des thèmes, des couleurs et des détails choisis avec celles et ceux qui reçoivent.',
   },
   location: {
@@ -62,7 +62,7 @@ export const pages = {
     description:
       'Vaisselle, housses de chaises, tables rectangulaires, nappes rectangulaires et rondes : le matériel de réception proposé à la location par YNA Events.',
     eyebrow: 'Location',
-    heading: 'Le matériel de votre réception.',
+    heading: 'Le matériel de *votre réception.*',
     intro: 'Quatre familles de matériel pour dresser vos tables et habiller votre salle.',
   },
   quote: {
@@ -74,14 +74,14 @@ export const pages = {
     description:
       'Une date, un lieu, une envie de décor ? Demandez un devis à YNA Events ou appelez le +33 6 80 99 16 72.',
     eyebrow: 'Contact',
-    heading: 'Parlez-nous de votre événement.',
+    heading: 'Parlez-nous de *votre événement.*',
     intro: 'Une date, un lieu, une envie de décor ? Racontez-nous ce que vous préparez.',
   },
   notFound: {
     title: 'Page introuvable — YNA Events',
     description: 'Cette page n’existe pas ou a été déplacée.',
     eyebrow: 'Erreur 404',
-    heading: 'Cette porte ne mène nulle part.',
+    heading: 'Cette porte ne mène *nulle part.*',
     intro: 'La page que vous cherchez n’existe pas ou a été déplacée.',
   },
 } as const
@@ -97,7 +97,7 @@ export const hero = {
 
 export const prestations = {
   eyebrow: 'Prestations',
-  title: 'De l’idée à l’installation.',
+  title: 'De l’idée à *l’installation.*',
   intro:
     'Un seul interlocuteur pour imaginer votre réception, la préparer et la mettre en place le jour venu.',
   services: [
@@ -119,7 +119,7 @@ export const prestations = {
   ] as const,
   occasions: {
     eyebrow: 'Les occasions',
-    lead: 'Chaque célébration a son rythme et son décor.',
+    lead: 'Chaque célébration a son rythme et *son décor.*',
     items: [
       'Mariages et fiançailles',
       'Anniversaires, baptêmes et fêtes de naissance',
@@ -132,7 +132,7 @@ export const prestations = {
   /** Déroulé d'un projet, affiché sur la page Prestations. */
   process: {
     eyebrow: 'Le déroulé',
-    title: 'Quatre temps, du premier message au jour J.',
+    title: 'Quatre temps, du premier message *au jour J.*',
     steps: [
       { title: 'Premier échange', text: 'Vous nous présentez votre événement : l’occasion, la date, le lieu, le nombre d’invités et vos envies.' },
       { title: 'Conception', text: 'Nous imaginons le décor avec vous : la palette, les matières, les fleurs et les éléments à personnaliser.' },
@@ -167,7 +167,7 @@ export const realisations: {
   items: Realisation[]
 } = {
   eyebrow: 'Réalisations',
-  title: 'Cinq décors, cinq univers.',
+  title: 'Cinq décors, *cinq univers.*',
   intro: 'Des thèmes, des couleurs et des détails choisis avec celles et ceux qui reçoivent.',
   more: { label: 'Voir toutes les réalisations', to: '/realisations' },
   /** Entrées mises en avant sur l'accueil. */
@@ -247,7 +247,7 @@ export const paletteLabel = 'Étude de palette'
 
 export const location = {
   eyebrow: 'Location',
-  title: 'Le matériel de votre réception.',
+  title: 'Le matériel de *votre réception.*',
   families: [
     { id: 'vaisselle', label: 'Vaisselle' },
     { id: 'housses', label: 'Housses de chaises' },
@@ -260,7 +260,7 @@ export const location = {
 
 export const contact = {
   eyebrow: 'Contact',
-  title: 'Parlez-nous de votre événement.',
+  title: 'Parlez-nous de *votre événement.*',
   text: 'Une date, un lieu ou une prestation en tête ? Racontez-nous ce que vous préparez.',
   phoneCta: 'Appeler YNA Events',
 }

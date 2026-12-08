@@ -24,7 +24,7 @@ export function Hero({ variant, reducedMotion }: Props) {
           trigger: rootEl,
           start: 'top top',
           end: () => `+=${Math.max(1, rootEl.offsetHeight - stickyEl.offsetHeight)}`,
-          scrub: wide ? 0.45 : true,
+          scrub: wide ? 0.7 : true,
           invalidateOnRefresh: true,
         },
       })

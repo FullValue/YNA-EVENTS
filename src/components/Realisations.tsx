@@ -1,3 +1,4 @@
+import { accent } from '../lib/accent'
 import { Link } from 'react-router-dom'
 import { realisations } from '../content/site'
 import { PaletteStudy } from './PaletteStudy'
@@ -22,7 +23,7 @@ export function Realisations({ variant }: Props) {
                 {realisations.eyebrow}
               </p>
               <h2 id="realisations-title" className="section-title" data-reveal="rise">
-                {realisations.title}
+                {accent(realisations.title)}
               </h2>
             </div>
             <p className="section-intro" data-reveal="rise">

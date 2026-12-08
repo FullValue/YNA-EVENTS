@@ -6,8 +6,8 @@
 .offer-finder {
   margin-top: clamp(2rem, 5vw, 3.75rem);
   padding: clamp(1.1rem, 2.7vw, 2.3rem);
-  border-top: 1px solid var(--line);
-  background: #f1e9e0;
+  border-radius: var(--radius);
+  background: var(--tint);
 }
 
 .offer-finder label,
@@ -32,9 +32,10 @@
   padding: 0.65rem 1rem;
   font: inherit;
   color: var(--ink);
-  background: #fffdf9;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
+  background: var(--white);
+  border: 1px solid rgba(31, 26, 34, 0.14);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .offer-finder__categories,
@@ -59,6 +60,7 @@
   font-size: 0.86rem;
   text-decoration: none;
   line-height: 1.25;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .offer-finder__categories a:hover,
@@ -104,7 +106,8 @@
 }
 
 .offer-catalog__offer h3 {
-  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  line-height: 1.14;
   text-wrap: initial;
 }
 
@@ -135,7 +138,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem clamp(1rem, 3vw, 2rem);
-  background: #f1e9e0;
+  border-radius: var(--radius);
+  background: var(--tint);
 }
 
 .offer-catalog__other {
@@ -158,4 +162,11 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.offer-finder input:focus-visible,
+.offer-catalog__search input:focus-visible {
+  outline: none;
+  border-color: var(--plum);
+  box-shadow: 0 0 0 4px rgba(106, 84, 120, 0.16);
 }

@@ -6,6 +6,8 @@ import { QuotePage } from './pages/QuotePage'
 import { WhatsAppButton } from './components/WhatsAppButton'
 import { Preloader } from './components/Preloader'
 import { ContactPage, HomePage, LocationPage, NotFoundPage, PrestationsPage, RealisationsPage } from './pages/pages'
+import { usePrefersReducedMotion } from './hooks/useMediaQuery'
+import { jumpTo, startSmoothScroll } from './lib/smooth'
 import './styles/sections.css'
 
 /**
@@ -23,8 +25,8 @@ function RouteChange() {
     const pageChanged = prev.current.pathname !== pathname
     prev.current = { pathname, hash }
     const target = hash ? document.getElementById(hash.slice(1)) : null
-    if (target) target.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
-    else if (pageChanged) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+    if (target) jumpTo(target)
+    else if (pageChanged) jumpTo(0)
     if (pageChanged) setCurtain(true)
   }, [pathname, hash])
 
@@ -45,6 +47,12 @@ function Layout() {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const onMenuToggle = useCallback((open: boolean) => setMenuOpen(open), [])
+  const reducedMotion = usePrefersReducedMotion()
+
+  useEffect(() => {
+    if (reducedMotion) return
+    return startSmoothScroll()
+  }, [reducedMotion])
 
   return (
     <div className="app">

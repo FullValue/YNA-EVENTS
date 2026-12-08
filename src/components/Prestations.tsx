@@ -1,3 +1,4 @@
+import { accent } from '../lib/accent'
 import { Link } from 'react-router-dom'
 import { servicePhotos } from '../content/photography'
 import { images, prestations } from '../content/site'
@@ -32,7 +33,7 @@ export function Prestations({ variant }: Props) {
                 {prestations.eyebrow}
               </p>
               <h2 id="prestations-title" className="section-title" data-reveal="rise">
-                {prestations.title}
+                {accent(prestations.title)}
               </h2>
               <p className="section-intro" data-reveal="rise">
                 {prestations.intro}
@@ -74,7 +75,7 @@ export function Prestations({ variant }: Props) {
                 {prestations.occasions.eyebrow}
               </p>
               <p className="occasions__title" data-reveal="rise">
-                {prestations.occasions.lead}
+                {accent(prestations.occasions.lead)}
               </p>
               <QuoteLink className="link-arrow" label={prestations.occasions.cta} />
             </div>
@@ -101,7 +102,7 @@ export function Prestations({ variant }: Props) {
                   {prestations.process.eyebrow}
                 </p>
                 <h2 className="section-title" data-reveal="rise">
-                  {prestations.process.title}
+                  {accent(prestations.process.title)}
                 </h2>
               </header>
               <ol className="process__steps">

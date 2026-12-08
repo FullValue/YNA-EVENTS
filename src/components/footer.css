@@ -72,9 +72,11 @@
 }
 
 .footer__invite {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.3vw, 2rem);
-  line-height: 1.05;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--ivory);
 }
 
