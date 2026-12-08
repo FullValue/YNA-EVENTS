@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
+import { QuotePage } from './pages/QuotePage'
+import { WhatsAppButton } from './components/WhatsAppButton'
 import { Preloader } from './components/Preloader'
 import { ContactPage, HomePage, LocationPage, NotFoundPage, PrestationsPage, RealisationsPage } from './pages/pages'
 import './styles/sections.css'
@@ -60,10 +62,12 @@ function Layout() {
             <Route path="/realisations" element={<RealisationsPage />} />
             <Route path="/location" element={<LocationPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/devis" element={<QuotePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
         <Footer routeKey={pathname} />
+        <WhatsAppButton />
       </div>
     </div>
   )

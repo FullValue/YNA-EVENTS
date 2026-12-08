@@ -1,4 +1,4 @@
-import { images } from '../content/site'
+import { cameraShots } from '../content/photography'
 
 type Props = { eyebrow: string; heading: string; intro: string }
 
@@ -10,11 +10,10 @@ export function PageHeader({ eyebrow, heading, intro }: Props) {
         <span className="page-head__arch">
           <span className="page-head__arch">
             <span className="page-head__arch">
-              <img src={images.receptionSmall.src} width={1400} height={875} alt="" decoding="async" />
+              <img src={cameraShots[2].portrait} width={750} height={1000} alt="" decoding="async" />
             </span>
           </span>
         </span>
-        <img className="page-head__bloom" src={images.compositionA.src} width={1000} height={1300} alt="" decoding="async" />
       </div>
       <div className="wrap page-head__text">
         <p className="eyebrow">{eyebrow}</p>

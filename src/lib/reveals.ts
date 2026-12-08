@@ -2,7 +2,7 @@ import { gsap, ScrollTrigger } from './gsap'
 
 /**
  * Révélations après l'entrée : découpe en arche des cadres, apparition des textes,
- * léger décalage entre couches et tracé progressif des silhouettes.
+ * léger décalage entre les couches.
  * À appeler dans un contexte GSAP (useGSAP) pour que tout soit nettoyé au démontage.
  */
 export function setupReveals(root: HTMLElement) {
@@ -48,17 +48,6 @@ export function setupReveals(root: HTMLElement) {
       { y: amount },
       { y: -amount, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.4 } },
     )
-  })
-
-  // Silhouettes de la location : le trait se dessine, puis les aplats arrivent.
-  gsap.utils.toArray<SVGSVGElement>('[data-reveal="draw"]', root).forEach((svg, i) => {
-    const shapes = Array.from(svg.querySelectorAll<SVGGeometryElement>('path, ellipse, circle'))
-    shapes.forEach((s) => s.setAttribute('pathLength', '1'))
-    gsap.set(shapes, { strokeDasharray: 1, strokeDashoffset: 1, fillOpacity: 0 })
-    gsap
-      .timeline({ scrollTrigger: { trigger: svg, start: 'top 82%', once: true }, delay: (i % 4) * 0.14 })
-      .to(shapes, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut', stagger: 0.06 })
-      .to(shapes, { fillOpacity: 1, duration: 0.7, ease: 'power1.out', stagger: 0.03 }, 0.5)
   })
 
   return () => {

@@ -4,19 +4,16 @@
  */
 import logoFull from '../assets/brand/logo-yna-events.webp'
 import monogram from '../assets/brand/monogramme-yna.webp'
-import bouquetLeft from '../assets/florals/bouquet-avant-gauche.webp'
 import bouquetRight from '../assets/florals/bouquet-avant-droit.webp'
 import compositionA from '../assets/florals/composition-haute-a.webp'
-import compositionB from '../assets/florals/composition-haute-b.webp'
 import garland from '../assets/florals/guirlande.webp'
-import leafShadow from '../assets/florals/ombre-vegetale.webp'
-import reception from '../assets/scene/reception.webp'
-import receptionSmall from '../assets/scene/reception-1400.webp'
+
+const phone = '+33680991672'
 
 export const links = {
-  quote:
-    'https://docs.google.com/forms/d/e/1FAIpQLSe8vlyboT43V4wj-kr7ctK4aUK76FVwHtJR4bTZCHNvLD6mng/viewform?usp=header',
-  phoneHref: 'tel:+33680991672',
+  quote: '/devis',
+  phoneHref: `tel:${phone}`,
+  whatsapp: `https://wa.me/${phone.slice(1)}`,
   phoneLabel: '+33 6 80 99 16 72',
   instagram: 'https://www.instagram.com/yna.events/',
   instagramLabel: '@yna.events',
@@ -25,14 +22,9 @@ export const links = {
 export const images = {
   logoFull: { src: logoFull, width: 640, height: 370 },
   monogram: { src: monogram, width: 480, height: 241 },
-  bouquetLeft: { src: bouquetLeft, width: 1500, height: 1400 },
   bouquetRight: { src: bouquetRight, width: 1300, height: 1150 },
   compositionA: { src: compositionA, width: 1000, height: 1300 },
-  compositionB: { src: compositionB, width: 1000, height: 1300 },
   garland: { src: garland, width: 1800, height: 720 },
-  leafShadow: { src: leafShadow, width: 900, height: 900 },
-  reception: { src: reception, width: 2800, height: 1750 },
-  receptionSmall: { src: receptionSmall, width: 1400, height: 875 },
 } as const
 
 export const nav = [
@@ -47,15 +39,15 @@ export const pages = {
   home: {
     title: 'YNA Events — Organisation, décoration florale et location pour vos réceptions',
     description:
-      'YNA Events conçoit, organise et décore vos mariages, fêtes et réceptions privées ou professionnelles : scénographie, compositions florales et location de matériel. Demandez un devis.',
+      'Wedding planner, décoration, animations et location de matériel pour vos mariages, fêtes privées et événements professionnels. Demandez un devis à YNA Events.',
   },
   prestations: {
     title: 'Prestations — YNA Events',
     description:
-      'Organisation et mise en place, décoration et scénographie, bouquets et compositions florales : les prestations de YNA Events pour vos mariages, fêtes et réceptions.',
+      'Trouvez une prestation pour votre événement : wedding planner, mascottes, châteaux gonflables, candy bar, décoration, fleurs et location de matériel.',
     eyebrow: 'Prestations',
     heading: 'De l’idée à l’installation.',
-    intro: 'Un seul interlocuteur pour imaginer votre réception, la préparer et la mettre en place le jour venu.',
+    intro: 'Mariage, fête privée ou événement professionnel, choisissez une prestation ou confiez-nous l’organisation de votre réception.',
   },
   realisations: {
     title: 'Réalisations — YNA Events',
@@ -72,6 +64,10 @@ export const pages = {
     eyebrow: 'Location',
     heading: 'Le matériel de votre réception.',
     intro: 'Quatre familles de matériel pour dresser vos tables et habiller votre salle.',
+  },
+  quote: {
+    title: 'Demander un devis — YNA Events',
+    description: 'Présentez votre projet à YNA Events pour recevoir un devis personnalisé pour votre mariage, réception, animation ou location.',
   },
   contact: {
     title: 'Contact et devis — YNA Events',
@@ -94,7 +90,7 @@ export const quoteLabel = 'Demander un devis'
 
 export const hero = {
   title: ['Vos moments', 'prennent forme.'],
-  text: 'Organisation, décoration florale et location pour vos mariages, fêtes et réceptions.',
+  text: 'Organisation, décoration, animations et location pour vos mariages, fêtes et réceptions.',
   hint: 'Défiler pour entrer',
   secondary: { label: 'Découvrir les prestations', href: '#prestations' },
 }
@@ -120,7 +116,7 @@ export const prestations = {
       title: 'Bouquets et compositions florales',
       text: 'Des bouquets et des compositions accordés aux couleurs de votre réception et aux espaces que vous souhaitez mettre en valeur.',
     },
-  ],
+  ] as const,
   occasions: {
     eyebrow: 'Les occasions',
     lead: 'Chaque célébration a son rythme et son décor.',
@@ -128,7 +124,7 @@ export const prestations = {
       'Mariages et fiançailles',
       'Anniversaires, baptêmes et fêtes de naissance',
       'EVJF, fêtes de henné et cérémonies traditionnelles',
-      'Réceptions privées et événements professionnels',
+      'Réceptions privées, inaugurations et pots de départ',
     ],
     cta: 'Parlez-nous de la vôtre',
   },
@@ -258,13 +254,14 @@ export const location = {
     { id: 'tables', label: 'Tables rectangulaires' },
     { id: 'nappes', label: 'Nappes rectangulaires et rondes' },
   ],
+  caption: 'Visuels d’illustration.',
   text: 'Dites-nous ce que vous préparez, le nombre d’invités et le matériel recherché. Nous pourrons préciser les besoins de votre réception ensemble.',
 } as const
 
 export const contact = {
   eyebrow: 'Contact',
   title: 'Parlez-nous de votre événement.',
-  text: 'Une date, un lieu, une envie de décor ? Racontez-nous ce que vous préparez.',
+  text: 'Une date, un lieu ou une prestation en tête ? Racontez-nous ce que vous préparez.',
   phoneCta: 'Appeler YNA Events',
 }
 

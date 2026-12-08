@@ -1,42 +1,14 @@
 import { Link } from 'react-router-dom'
+import { servicePhotos } from '../content/photography'
 import { images, prestations } from '../content/site'
+import { OfferCatalog, OfferFinder } from './OfferCatalog'
 import { QuoteLink } from './QuoteLink'
 
 const num = (i: number) => String(i + 1).padStart(2, '0')
 
-/** Planche de matières : palette, drapé et menu de table personnalisé. */
-function MoodBoard() {
-  return (
-    <div className="board" aria-hidden="true">
-      <svg className="board__drape" viewBox="0 0 400 260" preserveAspectRatio="none">
-        <path d="M0,0H400V40C330,150 250,190 200,196C150,190 70,150 0,40Z" fill="#F4ECE0" />
-        {[0.2, 0.4, 0.6, 0.8].map((t) => (
-          <path key={t} d={`M0,${40 * t}C${90 - t * 30},${150 * t + 20} ${170},${196 * t + 6} 200,${196 * t}C230,${196 * t + 6} ${310 + t * 30},${150 * t + 20} 400,${40 * t}`} fill="none" stroke="#D9CBB8" strokeWidth="1.2" />
-        ))}
-      </svg>
-      <ul className="board__swatches">
-        {['#FAF7F2', '#E6D9CB', '#B7AAC5', '#6A5478', '#8D9A85'].map((c) => (
-          <li key={c} style={{ background: c }} />
-        ))}
-      </ul>
-      <div className="board__menu">
-        <span className="board__menu-title">Menu</span>
-        <i />
-        <i />
-        <i />
-        <span className="board__menu-mark" />
-        <i />
-        <i />
-      </div>
-      <img className="board__sprig" src={images.garland.src} width={1800} height={720} alt="" loading="lazy" decoding="async" />
-    </div>
-  )
-}
-
 type Props = { variant: 'home' | 'page' }
 
 export function Prestations({ variant }: Props) {
-  const [organisation, decoration, fleurs] = prestations.services
   const home = variant === 'home'
   const H = home ? 'h3' : 'h2'
   return (
@@ -68,63 +40,32 @@ export function Prestations({ variant }: Props) {
             </header>
           )}
 
+          {home ? <OfferFinder /> : <OfferCatalog />}
+
           <ol className="services">
-            <li className="service service--organisation">
-              <div className="service__text">
-                <span className="service__num" data-reveal="rise">{num(0)}</span>
-                <H data-reveal="rise">{organisation.title}</H>
-                <p data-reveal="rise">{organisation.text}</p>
-              </div>
-              <figure className="service__visual arch-frame" data-reveal="arch">
-                <div className="arch-frame__inner">
-                  <img
-                    src={images.receptionSmall.src}
-                    width={images.receptionSmall.width}
-                    height={images.receptionSmall.height}
-                    alt="Illustration d’une salle de réception installée : allée centrale, tables rondes nappées et table d’honneur fleurie."
-                    loading="lazy"
-                    decoding="async"
-                    data-reveal-inner
-                  />
+            {prestations.services.map((service, index) => (
+              <li className={`service service--${service.id}`} key={service.id}>
+                <div className="service__text">
+                  <span className="service__num" data-reveal="rise">{num(index)}</span>
+                  <H data-reveal="rise">{service.title}</H>
+                  <p data-reveal="rise">{service.text}</p>
                 </div>
-              </figure>
-            </li>
-
-            <li className="service service--decoration">
-              <div className="service__text">
-                <span className="service__num" data-reveal="rise">{num(1)}</span>
-                <H data-reveal="rise">{decoration.title}</H>
-                <p data-reveal="rise">{decoration.text}</p>
-              </div>
-              <figure className="service__visual arch-frame arch-frame--wide" data-reveal="arch">
-                <div className="arch-frame__inner">
-                  <MoodBoard />
-                </div>
-              </figure>
-            </li>
-
-            <li className="service service--fleurs">
-              <div className="service__text">
-                <span className="service__num" data-reveal="rise">{num(2)}</span>
-                <H data-reveal="rise">{fleurs.title}</H>
-                <p data-reveal="rise">{fleurs.text}</p>
-              </div>
-              <figure className="service__visual service__visual--niche">
-                <div className="arch-frame" data-reveal="arch">
-                  <div className="arch-frame__inner" />
-                </div>
-                <img
-                  className="service__bloom"
-                  src={images.compositionB.src}
-                  width={images.compositionB.width}
-                  height={images.compositionB.height}
-                  alt="Composition florale asymétrique : roses mauve pâle et ivoire, petites fleurs blanches et feuillages."
-                  loading="lazy"
-                  decoding="async"
-                  data-parallax="-0.35"
-                />
-              </figure>
-            </li>
+                <figure
+                  className={`service__visual arch-frame${service.id === 'decoration' ? ' arch-frame--wide' : ''}`}
+                  data-reveal="arch"
+                >
+                  <div className="arch-frame__inner">
+                    <img
+                      {...servicePhotos[service.id]}
+                      className="service__photo"
+                      loading="lazy"
+                      decoding="async"
+                      data-reveal-inner
+                    />
+                  </div>
+                </figure>
+              </li>
+            ))}
           </ol>
 
           <div className="occasions">
