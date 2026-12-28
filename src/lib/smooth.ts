@@ -40,3 +40,9 @@ export function jumpTo(target: HTMLElement | 0) {
   else if (target === 0) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
   else target.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
 }
+
+/** Défilement accompagné jusqu'à une hauteur de page. */
+export function scrollToY(top: number) {
+  if (lenis) lenis.scrollTo(top, { duration: 1.6 })
+  else window.scrollTo({ top, behavior: 'smooth' })
+}

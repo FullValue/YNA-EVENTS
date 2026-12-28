@@ -1,7 +1,10 @@
-import { useLayoutEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { offerCategories, offers } from '../content/offers'
-import { ScrollTrigger } from '../lib/gsap'
+import { offerPhotos } from '../content/photography'
+import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
+import { Flip, gsap, ScrollTrigger } from '../lib/gsap'
+import { Link } from './Link'
 import { QuoteLink } from './QuoteLink'
 import './offer-catalog.css'
 
@@ -10,40 +13,14 @@ function searchKey(value: string) {
 }
 
 const catalog = offers.map((offer) => {
-  const category = offerCategories.find((entry) => entry.id === offer.category)?.label ?? ''
-  return { ...offer, categoryLabel: category, searchKey: searchKey(`${offer.title} ${offer.text} ${offer.keywords ?? ''} ${category}`) }
+  const { label: category, path } = offerCategories.find((entry) => entry.id === offer.category)!
+  return { ...offer, path, categoryLabel: category, searchKey: searchKey(`${offer.title} ${offer.text} ${offer.keywords ?? ''} ${category}`) }
 })
 
-export function OfferFinder() {
-  const navigate = useNavigate()
-
-  function search(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-    navigate(`/prestations${query ? `?q=${encodeURIComponent(query)}` : ''}#catalogue`)
-  }
-
-  return (
-    <div className="offer-finder">
-      <form role="search" aria-label="Rechercher dans les prestations" onSubmit={search}>
-        <label htmlFor="offer-finder-search">Quelle prestation recherchez-vous ?</label>
-        <div className="offer-finder__field">
-          <input id="offer-finder-search" name="q" type="search" placeholder="Mascotte, wedding planner, vaisselle…" maxLength={100} />
-          <button className="btn btn--primary" type="submit">Rechercher</button>
-        </div>
-      </form>
-      <ul className="offer-finder__categories">
-        {offerCategories.map((category) => (
-          <li key={category.id}>
-            <Link to={`/prestations?categorie=${category.id}#catalogue`}>{category.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export function OfferCatalog() {
+  const list = useRef<HTMLUListElement>(null)
+  const before = useRef<Flip.FlipState | null>(null)
+  const reducedMotion = usePrefersReducedMotion()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState(() => params.get('q')?.slice(0, 100) ?? '')
   const category = offerCategories.find((entry) => entry.id === params.get('categorie'))?.id ?? ''
@@ -51,12 +28,30 @@ export function OfferCatalog() {
   const results = catalog.filter((offer) =>
     (!category || offer.category === category) && terms.every((term) => offer.searchKey.includes(term)),
   )
+  const shown = results.map((offer) => offer.id).join(' ')
 
+  /** Retient la place des tuiles juste avant un changement de filtre. */
+  const remember = () => {
+    if (!reducedMotion && list.current) before.current = Flip.getState([...list.current.children])
+  }
+
+  // Les tuiles qui restent glissent à leur nouvelle place, les nouvelles apparaissent.
   useLayoutEffect(() => {
+    const state = before.current
+    before.current = null
+    if (state && list.current) {
+      Flip.from(state, {
+        targets: [...list.current.children],
+        duration: 0.5,
+        ease: 'power3.out',
+        onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.03, ease: 'power3.out', clearProps: 'all' }),
+      })
+    }
     ScrollTrigger.refresh()
-  }, [results.length])
+  }, [shown])
 
   function selectCategory(id: string) {
+    remember()
     const next = new URLSearchParams()
     if (id) next.set('categorie', id)
     if (query.trim()) next.set('q', query.trim())
@@ -64,61 +59,57 @@ export function OfferCatalog() {
   }
 
   return (
-    <section className="offer-catalog" id="catalogue" aria-labelledby="offer-catalog-title">
-      <div className="offer-catalog__head">
-        <h2 id="offer-catalog-title" className="section-title">Trouvez <em>votre prestation</em></h2>
-        <div role="search" aria-label="Filtrer les prestations" className="offer-catalog__search">
-          <label htmlFor="offer-catalog-search">Rechercher une prestation</label>
-          <input
-            id="offer-catalog-search"
-            type="search"
-            placeholder="Mascotte, wedding planner, vaisselle…"
-            maxLength={100}
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-          />
+    <section className="catalog" id="catalogue" aria-labelledby="catalog-title">
+      <div className="wrap">
+        <header className="head">
+          <h2 id="catalog-title" className="head__title" data-reveal="lines">Trouvez <em>votre prestation.</em></h2>
+          <div role="search" aria-label="Filtrer les prestations" className="search">
+            <label className="sr-only" htmlFor="catalog-search">Rechercher une prestation</label>
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Mascotte, wedding planner, vaisselle…"
+              maxLength={100}
+              value={query}
+              onChange={(event) => { remember(); setQuery(event.currentTarget.value) }}
+            />
+          </div>
+        </header>
+
+        <div className="catalog__filters" role="group" aria-label="Catégories de prestations">
+          <button type="button" aria-pressed={!category} onClick={() => selectCategory('')}>Toutes</button>
+          {offerCategories.map((entry) => (
+            <button key={entry.id} type="button" aria-pressed={category === entry.id} onClick={() => selectCategory(entry.id)}>
+              {entry.label}
+            </button>
+          ))}
         </div>
-      </div>
 
-      <div className="offer-catalog__filters" role="group" aria-label="Catégories de prestations">
-        <button type="button" aria-pressed={!category} onClick={() => selectCategory('')}>Toutes</button>
-        {offerCategories.map((entry) => (
-          <button key={entry.id} type="button" aria-pressed={category === entry.id} onClick={() => selectCategory(entry.id)}>
-            {entry.label}
-          </button>
-        ))}
-      </div>
+        <p className="sr-only" role="status">{results.length === 1 ? '1 prestation' : `${results.length} prestations`}</p>
 
-      <p className="offer-catalog__count" role="status">
-        {results.length === 1 ? '1 prestation' : `${results.length} prestations`}
-      </p>
-
-      {results.length > 0 ? (
-        <ul className="offer-catalog__results">
+        <ul ref={list} className="catalog__results">
           {results.map((offer) => (
-            <li key={offer.id} className="offer-catalog__offer">
-              <p className="offer-catalog__category">{offer.categoryLabel}</p>
+            <li key={offer.id} data-flip-id={offer.id} className="catalog__offer tile">
+              <img {...offerPhotos[offer.id]} alt="" loading="lazy" decoding="async" />
+              <p className="catalog__category">{offer.categoryLabel}</p>
               <h3>{offer.title}</h3>
               <p>{offer.text}</p>
-              <div className="offer-catalog__actions">
+              <div className="catalog__actions">
                 <QuoteLink className="link-arrow" offerId={offer.id} label="Demander un devis" accessibleLabel={`Demander un devis — ${offer.title}`} />
-                {offer.id === 'materiel' && <Link className="link-arrow" to="/location">Voir le matériel</Link>}
+                <Link className="link-arrow" to={`${offer.path}${offer.id === 'materiel' || offer.id === 'evenement-prive' ? '' : `#${offer.id}`}`} aria-label={`En savoir plus — ${offer.title}`}>En savoir plus</Link>
               </div>
             </li>
           ))}
         </ul>
-      ) : (
-        <div className="offer-catalog__empty">
-          <p>Vous cherchez une autre prestation ? Décrivez-nous votre projet.</p>
-          <button className="btn btn--ghost" type="button" onClick={() => { setQuery(''); setParams({}, { replace: true }) }}>
-            Effacer les filtres
-          </button>
-        </div>
-      )}
 
-      <div className="offer-catalog__other">
-        <p>Un besoin particulier ou plusieurs prestations pour le même événement ?</p>
-        <QuoteLink label="Décrire mon projet" />
+        {results.length === 0 && (
+          <div className="catalog__empty">
+            <p>Vous cherchez une autre prestation ? Décrivez-nous votre projet.</p>
+            <button className="btn btn--ghost" type="button" onClick={() => { setQuery(''); setParams({}, { replace: true }) }}>
+              Effacer les filtres
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

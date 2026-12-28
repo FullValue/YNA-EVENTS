@@ -1,26 +1,22 @@
+import type { Photo } from '../content/photography'
 import { accent } from '../lib/accent'
-import { cameraShots } from '../content/photography'
 
-type Props = { eyebrow: string; heading: string; intro: string }
+type Props = { heading: string; intro: string; photo?: Photo; children?: React.ReactNode }
 
-/** En-tête des pages intérieures : un rappel fixe des arches imbriquées de l'accueil. */
-export function PageHeader({ eyebrow, heading, intro }: Props) {
+/** En-tête des pages intérieures : un grand titre centré, puis une photo qui s'ouvre jusqu'aux bords de l'écran. */
+export function PageHeader({ heading, intro, photo, children }: Props) {
   return (
-    <header className="page-head">
-      <div className="page-head__arches" aria-hidden="true">
-        <span className="page-head__arch">
-          <span className="page-head__arch">
-            <span className="page-head__arch">
-              <img src={cameraShots[2].portrait} width={750} height={1000} alt="" decoding="async" />
-            </span>
-          </span>
-        </span>
+    <header className={`page-head${photo ? '' : ' page-head--short'}`}>
+      <div className="wrap head">
+        <h1 className="head__title head__title--page" data-reveal="lines">{accent(heading)}</h1>
+        <p className="head__intro" data-reveal="rise">{intro}</p>
+        {children}
       </div>
-      <div className="wrap page-head__text">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1>{accent(heading)}</h1>
-        <p className="section-intro">{intro}</p>
-      </div>
+      {photo && (
+        <div className="page-head__photo tile" data-grow aria-hidden="true">
+          <img {...photo} alt="" decoding="async" fetchPriority="high" />
+        </div>
+      )}
     </header>
   )
 }

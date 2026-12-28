@@ -3,25 +3,56 @@
   right: max(clamp(1rem, 2.7vw, 2.35rem), calc(env(safe-area-inset-right) + 0.75rem));
   bottom: max(clamp(1rem, 2.7vw, 2.35rem), calc(env(safe-area-inset-bottom) + 0.75rem));
   z-index: 90;
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 67%);
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
   color: #fff;
   background: #126543;
-  box-shadow: 0 8px 24px rgb(25 48 37 / 26%);
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+  box-shadow: 0 8px 24px rgb(25 48 37 / 24%);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s var(--ease), scale 0.2s var(--ease-out), opacity 0.4s var(--ease-out);
 }
 
-.whatsapp-fab:hover {
-  transform: translateY(-3px);
-  background: #0c5337;
+.whatsapp-fab:active {
+  scale: 0.95;
+}
+
+/* Le nom se déplie quand on vise le bouton. */
+.whatsapp-fab__label {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.45s var(--ease-out);
+}
+
+.whatsapp-fab__label > span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.whatsapp-fab__label > span::before {
+  content: '';
+  padding-left: 0.6rem;
 }
 
 .whatsapp-fab:focus-visible {
-  border-radius: 50%;
+  border-radius: 999px;
+}
+
+.whatsapp-fab:focus-visible .whatsapp-fab__label {
+  grid-template-columns: 1fr;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-fab:hover {
+    background: #0c5337;
+  }
+
+  .whatsapp-fab:hover .whatsapp-fab__label {
+    grid-template-columns: 1fr;
+  }
 }
 
 [inert] .whatsapp-fab {

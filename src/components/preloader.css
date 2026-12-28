@@ -2,117 +2,87 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  display: grid;
-  place-items: center;
   overflow: hidden;
+  color: #f8f0e4;
+  --logo: min(66vw, 27rem);
 }
 
 body.is-loading {
   overflow: hidden;
 }
 
-/* Une arche transparente dont l'ombre portée géante forme le voile ivoire :
-   en grandissant, elle ouvre le passage vers la page. */
-.preloader__arch {
-  --open: 0;
+.preloader__night {
   position: absolute;
-  left: 50%;
-  bottom: calc((1 - var(--open)) * 46vh - var(--open) * 30vh);
-  width: calc(var(--open) * 190vmax + 0.5px);
-  height: calc(var(--open) * 260vmax + 0.5px);
-  border-radius: 999vmax 999vmax 0 0;
-  box-shadow: 0 0 0 300vmax var(--ivory);
-  transform: translateX(-50%);
-}
-
-.preloader__mark {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.9rem;
-  --w: min(62vw, 17rem);
-  width: var(--w);
-  height: calc(var(--w) * 1.133);
-  align-content: start;
-  padding-top: calc(var(--w) * 0.5);
-}
-
-.preloader__outline {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: auto;
-  stroke: var(--mauve);
-  stroke-width: 1.4;
-  stroke-dasharray: 1;
+  inset: 0;
+  background: var(--night);
 }
 
 .preloader__logo {
-  position: relative;
-  display: block;
-  width: 62%;
-  aspect-ratio: 480 / 241;
-  background: linear-gradient(100deg, var(--plum), var(--mauve) 130%);
-  mask: center / contain no-repeat;
-  -webkit-mask: center / contain no-repeat;
+  position: absolute;
+  left: calc(50% - var(--logo) / 2);
+  top: calc(50% - var(--logo) * 0.29);
+  width: var(--logo);
+}
+
+.preloader__logo svg {
+  width: 100%;
+  overflow: visible;
 }
 
 .preloader__word {
-  display: flex;
-  gap: 0.62em;
-  padding-left: 0.62em;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--plum);
-}
-
-.preloader__bar {
-  display: block;
-  width: 46%;
-  height: 1px;
-  margin-top: 0.5rem;
-  background: rgba(106, 84, 120, 0.2);
-}
-
-.preloader__bar i {
-  display: block;
-  height: 100%;
-  background: var(--plum);
-  transform-origin: left;
-}
-
-/* ---------- Transition entre les pages : une arche s'ouvre sur la nouvelle page ---------- */
-.curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.curtain i {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0.5px;
-  height: 0.5px;
-  border-radius: 999vmax 999vmax 0 0;
-  box-shadow: 0 0 0 300vmax var(--ivory);
-  transform: translateX(-50%);
-  animation: curtain-open 1s cubic-bezier(0.65, 0, 0.2, 1) 0.12s both;
+  left: 0;
+  right: 0;
+  top: calc(50% + var(--logo) * 0.33);
+  display: flex;
+  justify-content: center;
+  gap: 0.72em;
+  padding-left: 0.72em;
+  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  font-weight: 500;
 }
 
-@keyframes curtain-open {
+/* Le logo du menu attend celui du préchargeur. */
+.logo-away .nav__logo svg {
+  visibility: hidden;
+}
+
+/* ---------- Passage d'une page à l'autre ---------- */
+::view-transition-group(root) {
+  animation-duration: 0.75s;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.5s var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.75s var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes page-out {
   to {
-    width: 190vmax;
-    height: 260vmax;
-    bottom: -30vh;
+    opacity: 0.35;
+    transform: scale(0.965);
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 2.5rem 2.5rem 0 0);
+    transform: translateY(5vh);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .curtain {
-    display: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

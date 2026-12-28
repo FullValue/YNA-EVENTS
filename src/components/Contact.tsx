@@ -1,6 +1,8 @@
+import { contact, links } from '../content/site'
 import { accent } from '../lib/accent'
-import { contact, images, links } from '../content/site'
+import { ContactForm } from './ContactForm'
 import { QuoteLink } from './QuoteLink'
+import { WhatsAppIcon } from './WhatsAppButton'
 
 export const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -16,68 +18,46 @@ export const PhoneIcon = () => (
   </svg>
 )
 
+const ways = [
+  { id: 'whatsapp', label: 'WhatsApp', value: links.phoneLabel, href: links.whatsapp, icon: <WhatsAppIcon />, external: true },
+  { id: 'telephone', label: 'Téléphone', value: links.phoneLabel, href: links.phoneHref, icon: <PhoneIcon />, external: false },
+  { id: 'instagram', label: 'Instagram', value: links.instagramLabel, href: links.instagram, icon: <InstagramIcon />, external: true },
+]
+
 type Props = { variant?: 'section' | 'page' }
 
+/** Invitation finale (toutes les pages) et page Contact. */
 export function Contact({ variant = 'section' }: Props) {
-  const H = variant === 'page' ? 'h1' : 'h2'
+  const page = variant === 'page'
+  const H = page ? 'h1' : 'h2'
   return (
     <section id="contact" className={`contact contact--${variant}`} aria-labelledby="contact-title">
-      <img
-        className="contact__garland"
-        src={images.bouquetRight.src}
-        width={images.bouquetRight.width}
-        height={images.bouquetRight.height}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        data-parallax="0.4"
-      />
       <div className="wrap">
-        <div className="contact__arch arch-frame" data-reveal="arch">
-          <div className="arch-frame__inner">
-            <p className="eyebrow" data-reveal="rise">
-              {contact.eyebrow}
-            </p>
-            <H id="contact-title" className="section-title" data-reveal="rise">
-              {accent(contact.title)}
-            </H>
-            <p className="contact__text" data-reveal="rise">
-              {contact.text}
-            </p>
-            <div className="contact__actions">
+        <div className="contact__panel">
+          <H id="contact-title" className="head__title" data-reveal="lines">{accent(contact.title)}</H>
+          <p className="head__intro" data-reveal="rise">{contact.text}</p>
+          {!page && (
+            <div className="contact__actions" data-reveal="rise">
               <QuoteLink />
-              <a className="btn btn--ghost contact__call" href={links.phoneHref}>
-                <PhoneIcon />
-                {contact.phoneCta}
-              </a>
+              <a className="btn btn--ghost" href={links.phoneHref}>{contact.phoneCta}</a>
             </div>
-            <ul className="contact__links">
-              <li>
-                <a href={links.phoneHref}>
-                  <PhoneIcon />
-                  <span>{links.phoneLabel}</span>
-                </a>
-              </li>
-              <li>
-                <a href={links.instagram} target="_blank" rel="noopener noreferrer">
-                  <InstagramIcon />
-                  <span>{links.instagramLabel}</span>
-                  <span className="sr-only"> sur Instagram (nouvel onglet)</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          )}
         </div>
-        <img
-          className="contact__bloom"
-          src={images.compositionA.src}
-          width={images.compositionA.width}
-          height={images.compositionA.height}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          data-parallax="-0.3"
-        />
+        {page && <ContactForm />}
+        {page && (
+          <ul className="contact__ways">
+            {ways.map((way) => (
+              <li key={way.id} data-reveal="tile">
+                <a className="tile" href={way.href} {...(way.external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                  {way.icon}
+                  <strong>{way.label}</strong>
+                  <span>{way.value}</span>
+                  {way.external && <span className="sr-only"> (nouvel onglet)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )

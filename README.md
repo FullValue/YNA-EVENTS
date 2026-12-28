@@ -2,7 +2,7 @@
 
 Site en français de YNA Events : organisation, décoration florale et location pour mariages, fêtes et réceptions.
 
-Vite · React · TypeScript · GSAP ScrollTrigger · React Router.
+Vite · React · TypeScript · GSAP · WebGL 2 · React Router.
 
 ## Commandes
 
@@ -18,23 +18,31 @@ npm run preview  # sert le build
 - `src/content/site.ts` : tous les textes, liens (devis, téléphone, Instagram), palettes et chemins d'images.
   Pour ajouter la photo d'un projet, renseignez `photo` dans l'entrée correspondante de `realisations.items` :
   l'étude de palette est alors remplacée par la photo.
-- `src/components/hero/Hero.tsx` : chorégraphie de la traversée au défilement.
-- `src/content/photography.ts` : plans de la traversée et visuels des prestations et de la location.
+- `src/content/universes.ts` : les six univers (mariages, événements privés, etc.). Ce fichier remplit le méga menu, la mosaïque et la page de chacun.
+- `src/content/photography.ts` : la photo de chaque prestation ; liens d’origine dans `sources/photos-unsplash.md`.
+- `hero.scenes` dans `src/content/site.ts` : textes de la traversée et moment du défilement où chacun apparaît.
+- `src/components/journey/` : la salle en 3D (WebGL 2, sans bibliothèque). `RELAY` et `HANDOVER`, dans `engine.ts`, règlent le rythme.
+- `src/components/Preloader.tsx` et `src/components/brand/Monogram.tsx` : le monogramme qui s'écrit à l'arrivée.
+- `src/lib/reveals.ts` : mouvements liés au défilement, posés par attribut (`data-reveal`, `data-words`, `data-grow`…).
 - `src/pages/pages.tsx` : composition des pages (accueil, prestations, réalisations, location, contact).
-- `src/components/Footer.tsx`, `src/components/Preloader.tsx` : pied de page dévoilé et préchargeur.
+
+## La salle en 3D
+
+Les photos de `src/assets/photography/` sont découpées (tables, chaises, fleurs, rideaux) puis dressées à leur vraie distance.
+Les découpes et les mesures sont décrites dans `scripts/journey/plates.mjs`. Après une modification :
+
+```bash
+node scripts/build-journey.mjs              # tous les plans
+node scripts/build-journey.mjs desktop-b    # un seul plan
+```
+
+Sans WebGL 2, en économie de données ou en mouvement réduit, la première photo remplace la traversée.
+En développement, `?mouvement=reduit` permet de tester ce dernier cas.
 
 ## Visuels générés
 
-Le logo est recadré et détouré depuis `sources/logo-yna-events-original.jpg`.
-Les plans photoréalistes de la traversée, les scènes des prestations et les visuels d’inventaire générés avec ImageGen se trouvent dans `src/assets/photography/`. Les [prompts des visuels](sources/photography-prompts.md) documentent les prises de vue.
-
-Les illustrations florales d’origine et la première illustration de réception peuvent être régénérées avec les scripts suivants :
-
-```bash
-node scripts/prepare-logo.mjs
-node scripts/generate-florals.mjs
-node scripts/generate-backdrop.mjs
-```
+Le logo est recadré et détouré depuis `sources/logo-yna-events-original.jpg`, puis vectorisé par `scripts/trace-logo.mjs`.
+Les [prompts des visuels](sources/photography-prompts.md) documentent les prises de vue de `src/assets/photography/`, générées avec ImageGen.
 
 ## Hébergement
 

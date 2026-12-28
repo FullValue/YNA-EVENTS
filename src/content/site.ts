@@ -3,10 +3,6 @@
  * Tout ce qui se retouche sans toucher à la mise en page est ici.
  */
 import logoFull from '../assets/brand/logo-yna-events.webp'
-import monogram from '../assets/brand/monogramme-yna.webp'
-import bouquetRight from '../assets/florals/bouquet-avant-droit.webp'
-import compositionA from '../assets/florals/composition-haute-a.webp'
-import garland from '../assets/florals/guirlande.webp'
 
 const phone = '+33680991672'
 
@@ -21,16 +17,11 @@ export const links = {
 
 export const images = {
   logoFull: { src: logoFull, width: 640, height: 370 },
-  monogram: { src: monogram, width: 480, height: 241 },
-  bouquetRight: { src: bouquetRight, width: 1300, height: 1150 },
-  compositionA: { src: compositionA, width: 1000, height: 1300 },
-  garland: { src: garland, width: 1800, height: 720 },
 } as const
 
+/** Pages du menu, à côté de « Prestations » (src/content/universes.ts). */
 export const nav = [
-  { label: 'Prestations', to: '/prestations' },
   { label: 'Réalisations', to: '/realisations' },
-  { label: 'Location', to: '/location' },
   { label: 'Contact', to: '/contact' },
 ] as const
 
@@ -44,7 +35,7 @@ export const pages = {
   prestations: {
     title: 'Prestations — YNA Events',
     description:
-      'Trouvez une prestation pour votre événement : wedding planner, mascottes, châteaux gonflables, candy bar, décoration, fleurs et location de matériel.',
+      'Trouvez une prestation pour votre événement : wedding planner, mascottes, châteaux gonflables, candy bar, décoration, fleurs et location de matériel.',
     eyebrow: 'Prestations',
     heading: 'De l’idée à *l’installation.*',
     intro: 'Mariage, fête privée ou événement professionnel, choisissez une prestation ou confiez-nous l’organisation de votre réception.',
@@ -52,18 +43,10 @@ export const pages = {
   realisations: {
     title: 'Réalisations — YNA Events',
     description:
-      'Décors à thème, anniversaire de mariage, réception à domicile, palettes et inspirations : découvrez les univers imaginés par YNA Events.',
+      'Décors à thème, anniversaire de mariage, réception à domicile, palettes et inspirations : découvrez les univers imaginés par YNA Events.',
     eyebrow: 'Réalisations',
-    heading: 'Cinq décors, *cinq univers.*',
-    intro: 'Des thèmes, des couleurs et des détails choisis avec celles et ceux qui reçoivent.',
-  },
-  location: {
-    title: 'Location de matériel — YNA Events',
-    description:
-      'Vaisselle, housses de chaises, tables rectangulaires, nappes rectangulaires et rondes : le matériel de réception proposé à la location par YNA Events.',
-    eyebrow: 'Location',
-    heading: 'Le matériel de *votre réception.*',
-    intro: 'Quatre familles de matériel pour dresser vos tables et habiller votre salle.',
+    heading: 'Quelques *réalisations.*',
+    intro: 'Des exemples de ce que nous avons imaginé et installé, selon le thème, le lieu et les envies de chacun.',
   },
   quote: {
     title: 'Demander un devis — YNA Events',
@@ -72,10 +55,10 @@ export const pages = {
   contact: {
     title: 'Contact et devis — YNA Events',
     description:
-      'Une date, un lieu, une envie de décor ? Demandez un devis à YNA Events ou appelez le +33 6 80 99 16 72.',
+      'Une date, un lieu, une envie de décor ? Demandez un devis à YNA Events ou appelez le +33 6 80 99 16 72.',
     eyebrow: 'Contact',
     heading: 'Parlez-nous de *votre événement.*',
-    intro: 'Une date, un lieu, une envie de décor ? Racontez-nous ce que vous préparez.',
+    intro: 'Une date, un lieu, une envie de décor ? Racontez-nous ce que vous préparez.',
   },
   notFound: {
     title: 'Page introuvable — YNA Events',
@@ -88,11 +71,40 @@ export const pages = {
 
 export const quoteLabel = 'Demander un devis'
 
-export const hero = {
-  title: ['Vos moments', 'prennent forme.'],
-  text: 'Organisation, décoration, animations et location pour vos mariages, fêtes et réceptions.',
-  hint: 'Défiler pour entrer',
-  secondary: { label: 'Découvrir les prestations', href: '#prestations' },
+/**
+ * Les étapes de la traversée. from / to : moment du défilement (0 la porte, 1 la fin) où le texte est présent.
+ * Le texte entre astérisques passe en italique.
+ */
+export const hero: {
+  scenes: { id: string; label: string; from: number; to: number; title: string[]; text: string; link?: { label: string; href: string } }[]
+} = {
+  scenes: [
+    {
+      id: 'porte',
+      label: 'L’entrée',
+      from: 0,
+      to: 0.1,
+      title: ['Vos moments', '*prennent forme.*'],
+      text: 'Organisation, décoration, animations et location pour vos mariages, fêtes et réceptions.',
+      link: { label: 'Découvrir les prestations', href: '#prestations' },
+    },
+    {
+      id: 'tables',
+      label: 'Les tables',
+      from: 0.25,
+      to: 0.5,
+      title: ['Les tables', '*sont dressées.*'],
+      text: 'Vaisselle, nappes, tables et housses de chaises sont proposées à la location.',
+    },
+    {
+      id: 'fleurs',
+      label: 'Les fleurs',
+      from: 0.63,
+      to: 0.86,
+      title: ['Les fleurs sont', '*à vos couleurs.*'],
+      text: 'Bouquets et compositions s’accordent à la palette de votre réception.',
+    },
+  ],
 }
 
 export const prestations = {
@@ -117,6 +129,11 @@ export const prestations = {
       text: 'Des bouquets et des compositions accordés aux couleurs de votre réception et aux espaces que vous souhaitez mettre en valeur.',
     },
   ] as const,
+  /** Tuiles « Par où commencer » de l'accueil. */
+  start: {
+    title: 'Par où *commencer ?*',
+    search: 'Quelle prestation recherchez-vous ?',
+  },
   occasions: {
     eyebrow: 'Les occasions',
     lead: 'Chaque célébration a son rythme et *son décor.*',
@@ -134,8 +151,8 @@ export const prestations = {
     eyebrow: 'Le déroulé',
     title: 'Quatre temps, du premier message *au jour J.*',
     steps: [
-      { title: 'Premier échange', text: 'Vous nous présentez votre événement : l’occasion, la date, le lieu, le nombre d’invités et vos envies.' },
-      { title: 'Conception', text: 'Nous imaginons le décor avec vous : la palette, les matières, les fleurs et les éléments à personnaliser.' },
+      { title: 'Premier échange', text: 'Vous nous présentez votre événement : l’occasion, la date, le lieu, le nombre d’invités et vos envies.' },
+      { title: 'Conception', text: 'Nous imaginons le décor avec vous : la palette, les matières, les fleurs et les éléments à personnaliser.' },
       { title: 'Préparatifs', text: 'Nous préparons le matériel, les compositions et la logistique selon les besoins de votre réception.' },
       { title: 'Installation', text: 'Le jour venu, nous mettons le décor en place sur le lieu de votre réception.' },
     ],
@@ -167,8 +184,8 @@ export const realisations: {
   items: Realisation[]
 } = {
   eyebrow: 'Réalisations',
-  title: 'Cinq décors, *cinq univers.*',
-  intro: 'Des thèmes, des couleurs et des détails choisis avec celles et ceux qui reçoivent.',
+  title: 'Quelques *réalisations.*',
+  intro: 'Des exemples de ce que nous avons imaginé et installé, selon le thème, le lieu et les envies de chacun.',
   more: { label: 'Voir toutes les réalisations', to: '/realisations' },
   /** Entrées mises en avant sur l'accueil. */
   featured: ['savane', 'dix-ans', 'traditions'],
@@ -243,7 +260,7 @@ export const realisations: {
   ],
 }
 
-export const paletteLabel = 'Étude de palette'
+export const paletteHint = 'Touchez une couleur pour l’essayer sur le décor.'
 
 export const location = {
   eyebrow: 'Location',
@@ -254,19 +271,19 @@ export const location = {
     { id: 'tables', label: 'Tables rectangulaires' },
     { id: 'nappes', label: 'Nappes rectangulaires et rondes' },
   ],
-  caption: 'Visuels d’illustration.',
+  caption: 'Photos d’illustration.',
   text: 'Dites-nous ce que vous préparez, le nombre d’invités et le matériel recherché. Nous pourrons préciser les besoins de votre réception ensemble.',
 } as const
 
 export const contact = {
   eyebrow: 'Contact',
   title: 'Parlez-nous de *votre événement.*',
-  text: 'Une date, un lieu ou une prestation en tête ? Racontez-nous ce que vous préparez.',
+  text: 'Une date, un lieu ou une prestation en tête ? Racontez-nous ce que vous préparez.',
   phoneCta: 'Appeler YNA Events',
 }
 
 export const footer = {
-  explore: 'Explorer',
+  explore: 'Prestations',
   contact: 'Contact',
   invite: 'Parlons de votre réception',
   baseline: 'YNA Events conçoit, organise et décore vos mariages, fêtes et réceptions, avec ses compositions florales et son matériel en location.',

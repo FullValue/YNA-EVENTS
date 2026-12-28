@@ -19,6 +19,11 @@
     />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      /* Avant le premier affichage : la nuit du préchargeur, sans éclair blanc. */
+      html.intro, html.intro body { background: #151018; }
+    </style>
+    <script>document.documentElement.classList.add('intro')</script>
   </head>
   <body>
     <div id="root"></div>

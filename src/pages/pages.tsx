@@ -1,28 +1,40 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { Contact } from '../components/Contact'
 import { Hero } from '../components/hero/Hero'
+import { Link } from '../components/Link'
 import { Location } from '../components/Location'
+import { Occasions } from '../components/Occasions'
+import { OfferCatalog } from '../components/OfferCatalog'
 import { PageHeader } from '../components/PageHeader'
-import { Prestations } from '../components/Prestations'
-import { Realisations } from '../components/Realisations'
-import { pages } from '../content/site'
+import { Process } from '../components/Process'
+import { Gallery, ProjectStack } from '../components/Realisations'
+import { Services } from '../components/Services'
+import { StartGrid } from '../components/StartGrid'
+import { Statement } from '../components/Statement'
+import { headerPhotos } from '../content/photography'
+import { pages, prestations } from '../content/site'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { UniverseGrid } from '../components/UniverseGrid'
+import './universe.css'
 import { usePage } from '../hooks/usePage'
+import { portrait } from '../components/journey/load'
 
-/** Accueil : la traversée des arches, puis un aperçu de chaque univers. */
+/** Accueil : la traversée de la salle, puis un aperçu de chaque univers. */
 export function HomePage() {
   const ref = useRef<HTMLDivElement>(null)
   const reducedMotion = usePage(pages.home, ref)
-  const wide = useMediaQuery('(min-width: 900px) and (min-aspect-ratio: 1/1)')
+  const tall = useMediaQuery(portrait)
   return (
-    <div className={`route route--home${reducedMotion ? ' route--static' : ''}`}>
-      <Hero variant={wide ? 'desktop' : 'mobile'} reducedMotion={reducedMotion} />
-      <div ref={ref}>
+    <div className="route route--home">
+      <Hero key={tall ? 'mobile' : 'desktop'} variant={tall ? 'mobile' : 'desktop'} reducedMotion={reducedMotion} />
+      <div ref={ref} className="after-hero">
         <main id="contenu">
-          <Prestations variant="home" />
-          <Realisations variant="home" />
+          <Statement text={prestations.intro} />
+          <Services />
+          <Gallery />
+          <StartGrid />
           <Location variant="home" />
+          <Occasions />
           <Contact />
         </main>
       </div>
@@ -35,9 +47,14 @@ export function PrestationsPage() {
   usePage(pages.prestations, ref)
   return (
     <div ref={ref} className="route">
-      <PageHeader {...pages.prestations} />
+      <PageHeader {...pages.prestations} photo={headerPhotos.prestations} />
       <main id="contenu">
-        <Prestations variant="page" />
+        <section className="wrap others" aria-label="Les univers">
+          <UniverseGrid />
+        </section>
+        <OfferCatalog />
+        <Services titled={false} />
+        <Process />
         <Contact />
       </main>
     </div>
@@ -51,21 +68,7 @@ export function RealisationsPage() {
     <div ref={ref} className="route">
       <PageHeader {...pages.realisations} />
       <main id="contenu">
-        <Realisations variant="page" />
-        <Contact />
-      </main>
-    </div>
-  )
-}
-
-export function LocationPage() {
-  const ref = useRef<HTMLDivElement>(null)
-  usePage(pages.location, ref)
-  return (
-    <div ref={ref} className="route">
-      <PageHeader {...pages.location} />
-      <main id="contenu">
-        <Location variant="page" />
+        <ProjectStack />
         <Contact />
       </main>
     </div>
@@ -89,12 +92,10 @@ export function NotFoundPage() {
   usePage(pages.notFound, ref)
   return (
     <div ref={ref} className="route">
-      <PageHeader {...pages.notFound} />
-      <main id="contenu" className="wrap not-found">
-        <Link className="btn btn--primary" to="/">
-          Revenir à l’accueil
-        </Link>
-      </main>
+      <PageHeader {...pages.notFound} photo={headerPhotos.introuvable}>
+        <Link className="btn btn--primary" to="/">Revenir à l’accueil</Link>
+      </PageHeader>
+      <main id="contenu" />
     </div>
   )
 }

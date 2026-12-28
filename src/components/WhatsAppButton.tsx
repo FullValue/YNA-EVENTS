@@ -20,6 +20,7 @@ export function WhatsAppButton() {
       aria-label="Contacter YNA Events sur WhatsApp (nouvel onglet)"
     >
       <WhatsAppIcon />
+      <span className="whatsapp-fab__label" aria-hidden="true"><span>WhatsApp</span></span>
     </a>
   )
 }

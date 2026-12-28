@@ -5,20 +5,23 @@ import { Nav } from './components/Nav'
 import { QuotePage } from './pages/QuotePage'
 import { WhatsAppButton } from './components/WhatsAppButton'
 import { Preloader } from './components/Preloader'
-import { ContactPage, HomePage, LocationPage, NotFoundPage, PrestationsPage, RealisationsPage } from './pages/pages'
+import { ContactPage, HomePage, NotFoundPage, PrestationsPage, RealisationsPage } from './pages/pages'
+import { UniversePage } from './pages/UniversePage'
+import { universes } from './content/universes'
 import { usePrefersReducedMotion } from './hooks/useMediaQuery'
+import { startPointerEffects } from './lib/pointer'
 import { jumpTo, startSmoothScroll } from './lib/smooth'
+import { pageSettled } from './lib/transition'
 import './styles/sections.css'
 
 /**
- * Changement de page : retour en haut (ou à l'ancre) et rideau en arche.
+ * Changement de page : retour en haut (ou à l'ancre), puis la transition peut commencer.
  * Placé avant les pages dans l'arbre pour que le défilement soit remis à zéro
  * avant que la nouvelle page ne crée ses déclencheurs de défilement.
  */
 function RouteChange() {
   const { pathname, hash } = useLocation()
   const prev = useRef({ pathname, hash })
-  const [curtain, setCurtain] = useState(false)
 
   useLayoutEffect(() => {
     if (prev.current.pathname === pathname && prev.current.hash === hash) return
@@ -27,20 +30,10 @@ function RouteChange() {
     const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) jumpTo(target)
     else if (pageChanged) jumpTo(0)
-    if (pageChanged) setCurtain(true)
+    if (pageChanged) pageSettled()
   }, [pathname, hash])
 
-  useEffect(() => {
-    if (!curtain) return
-    const t = window.setTimeout(() => setCurtain(false), 1300)
-    return () => window.clearTimeout(t)
-  }, [curtain, pathname])
-
-  return curtain ? (
-    <div className="curtain" key={pathname} aria-hidden="true">
-      <i />
-    </div>
-  ) : null
+  return null
 }
 
 function Layout() {
@@ -51,7 +44,8 @@ function Layout() {
 
   useEffect(() => {
     if (reducedMotion) return
-    return startSmoothScroll()
+    const stops = [startSmoothScroll(), startPointerEffects()]
+    return () => stops.forEach((stop) => stop())
   }, [reducedMotion])
 
   return (
@@ -68,7 +62,9 @@ function Layout() {
             <Route path="/" element={<HomePage />} />
             <Route path="/prestations" element={<PrestationsPage />} />
             <Route path="/realisations" element={<RealisationsPage />} />
-            <Route path="/location" element={<LocationPage />} />
+            {universes.map((universe) => (
+              <Route key={universe.id} path={universe.path} element={<UniversePage key={universe.id} universe={universe} />} />
+            ))}
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/devis" element={<QuotePage />} />
             <Route path="*" element={<NotFoundPage />} />

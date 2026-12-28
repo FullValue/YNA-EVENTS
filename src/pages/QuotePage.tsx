@@ -1,58 +1,15 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { servicePhotos } from '../content/photography'
 import { offerCategories, offers } from '../content/offers'
-import { links, pages, quoteLabel } from '../content/site'
+import { links, pages } from '../content/site'
+import { accent } from '../lib/accent'
 import { usePage } from '../hooks/usePage'
+import { FormFeedback, Honeypot } from '../components/FormParts'
+import { useRequestForm } from '../hooks/useRequestForm'
 import './quote.css'
 
-type Feedback = { tone: 'success' | 'error'; text: string }
-
 function QuoteForm({ offerId }: { offerId: string }) {
-  const [pending, setPending] = useState(false)
-  const [feedback, setFeedback] = useState<Feedback>()
-  const submitting = useRef(false)
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (submitting.current) return
-
-    const form = event.currentTarget
-    const fields = Object.fromEntries(new FormData(form))
-    submitting.current = true
-    setPending(true)
-    setFeedback(undefined)
-
-    try {
-      const response = await fetch('/api/devis', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
-      })
-      const result = await response.json().catch(() => null)
-      if (response.ok && (result?.delivery === 'sent' || result?.delivery === 'local')) {
-        form.reset()
-        setFeedback({
-          tone: 'success',
-          text: result.delivery === 'sent'
-            ? 'Votre demande a bien été envoyée. YNA Events vous recontactera pour parler de votre projet.'
-            : 'Votre demande a été enregistrée dans l’aperçu local.',
-        })
-      } else if (response.status === 400) {
-        setFeedback({ tone: 'error', text: 'Vérifiez les informations saisies, puis réessayez.' })
-      } else {
-        throw new Error('Envoi indisponible')
-      }
-    } catch {
-      setFeedback({
-        tone: 'error',
-        text: 'L’envoi est indisponible pour le moment. Réessayez ou contactez-nous sur WhatsApp.',
-      })
-    } finally {
-      submitting.current = false
-      setPending(false)
-    }
-  }
+  const { pending, feedback, submit } = useRequestForm('Votre demande a bien été envoyée. YNA Events vous recontactera pour parler de votre projet.')
 
   return (
     <form className="quote__form" aria-label="Demande de devis" aria-busy={pending} onSubmit={submit}>
@@ -60,7 +17,7 @@ function QuoteForm({ offerId }: { offerId: string }) {
         <legend>Votre événement</legend>
         <p className="quote__legend-note">Les champs avec un astérisque (*) sont obligatoires.</p>
         <div className="quote__fields">
-          <label className="quote__field">
+          <label className="quote__field quote__field--full">
             <span>Prestation recherchée <span aria-hidden="true">*</span></span>
             <select name="offer" defaultValue={offerId} required>
               <option value="" disabled>Sélectionner une prestation</option>
@@ -102,21 +59,14 @@ function QuoteForm({ offerId }: { offerId: string }) {
             <span>Parlez-nous de votre projet <span aria-hidden="true">*</span></span>
             <textarea name="message" rows={5} maxLength={2400} placeholder="L’occasion, vos envies ou les prestations à prévoir…" required />
           </label>
-          <div hidden>
-            <label>
-              Votre site web
-              <input name="website" autoComplete="off" tabIndex={-1} />
-            </label>
-          </div>
+          <Honeypot />
         </div>
         <p className="quote__privacy">Vos coordonnées nous servent à répondre à votre demande.</p>
-        <button className="btn btn--primary" type="submit">
+        <button className="btn btn--primary" type="submit" data-pending={pending || undefined}>
           {pending ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
       </fieldset>
-      <div aria-live="polite" aria-atomic="true">
-        {feedback && <p className={`quote__feedback quote__feedback--${feedback.tone}`}>{feedback.text}</p>}
-      </div>
+      <FormFeedback feedback={feedback} />
     </form>
   )
 }
@@ -132,20 +82,12 @@ export function QuotePage() {
     <div ref={ref} className="route">
       <main id="contenu" className="quote-page">
         <div className="wrap quote__layout">
-          <header className="quote__intro">
-            <h1>{quoteLabel}</h1>
-            <p className="section-intro">Dites-nous ce que vous préparez et les prestations que vous recherchez.</p>
-            <p className="quote__alternate">
-              Vous préférez en parler directement ?
-              <a className="link-arrow" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
-                Écrire sur WhatsApp<span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            </p>
-            <figure className="arch-frame quote__photo" aria-hidden="true">
-              <div className="arch-frame__inner">
-                <img {...servicePhotos.organisation} alt="" loading="lazy" decoding="async" />
-              </div>
-            </figure>
+          <header className="head">
+            <h1 className="head__title head__title--page" data-reveal="lines">{accent('Demandez *un devis.*')}</h1>
+            <p className="head__intro" data-reveal="rise">Dites-nous ce que vous préparez et les prestations que vous recherchez.</p>
+            <a className="link-arrow" href={links.whatsapp} target="_blank" rel="noopener noreferrer" data-reveal="rise">
+              Ou écrivez-nous sur WhatsApp<span className="sr-only"> (nouvel onglet)</span>
+            </a>
           </header>
           <QuoteForm key={offerId} offerId={offerId} />
         </div>

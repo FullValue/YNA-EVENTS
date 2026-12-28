@@ -33,18 +33,14 @@
   display: grid;
   gap: 2.2rem;
   padding: clamp(1.6rem, 3.6vh, 2.6rem) clamp(1.2rem, 3vw, 3rem);
-  border: 1px solid rgba(183, 170, 197, 0.34);
-  outline: 1px solid rgba(183, 170, 197, 0.14);
-  outline-offset: 5px;
+  border-block: 1px solid rgba(183, 170, 197, 0.28);
   text-align: center;
 }
 
 .footer__label {
   margin-bottom: 0.7rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--mauve);
 }
 
@@ -53,10 +49,8 @@
   align-items: center;
   justify-content: center;
   min-height: 2.6rem;
-  font-size: 0.86rem;
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   text-decoration: none;
   transition: color 0.3s var(--ease);
 }
@@ -125,20 +119,6 @@
   padding-top: clamp(2.2rem, 6vh, 3.6rem);
 }
 
-.footer__arch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: auto;
-  height: calc(100% - 2.6rem);
-  aspect-ratio: 4 / 3;
-  transform: translateX(-50%);
-  stroke: rgba(183, 170, 197, 0.34);
-  stroke-width: 1.2;
-  stroke-dasharray: 1;
-  pointer-events: none;
-}
-
 .footer__logo {
   position: relative;
   width: clamp(10.5rem, min(21vw, 27vh), 17rem);
@@ -165,18 +145,15 @@
 }
 
 .footer__tagline span {
-  font-size: clamp(0.68rem, 1.1vw, 0.84rem);
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
   text-align: center;
   color: var(--mauve);
 }
 
 .footer__rights {
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   text-align: center;
   color: rgba(250, 247, 242, 0.6);
 }
@@ -188,10 +165,54 @@
   }
 }
 
-/* L'effet de découverte demande un pied de page qui tient dans l'écran. */
-@media (min-width: 900px) and (min-height: 720px) {
-  .footer {
-    position: sticky;
-    bottom: 0;
+/* Le pied de page reste au fond et la page, en remontant, le découvre : le même geste sur tous les écrans.
+   Les colonnes se resserrent sur téléphone pour qu'il tienne dans l'écran. */
+.footer {
+  position: sticky;
+  bottom: 0;
+}
+
+@media (max-width: 899px) {
+  .footer__inner {
+    gap: 1.2rem;
+    padding-block: 1.6rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .footer__frame {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 1rem;
+    padding: 1.5rem 0;
+  }
+
+  .footer__col--center {
+    grid-column: 1 / -1;
+    order: -1;
+    gap: 0.8rem;
+  }
+
+  .footer__baseline {
+    display: none;
+  }
+
+  .footer__label {
+    margin-bottom: 0.1rem;
+  }
+
+  .footer__col ul:not(.footer__social) a {
+    min-height: 2.05rem;
+    font-size: 0.93rem;
+  }
+
+  .footer__social {
+    display: none;
+  }
+
+  .footer__mark {
+    padding-top: 0.6rem;
+    gap: 0.6rem;
+  }
+
+  .footer__logo {
+    width: clamp(7rem, 20svh, 10rem);
   }
 }

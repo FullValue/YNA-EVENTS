@@ -1,10 +1,10 @@
 export const offerCategories = [
-  { id: 'mariages', label: 'Mariages' },
-  { id: 'prives', label: 'Événements privés' },
-  { id: 'professionnels', label: 'Événements professionnels' },
-  { id: 'animations', label: 'Animations' },
-  { id: 'decoration', label: 'Décoration & fleurs' },
-  { id: 'location', label: 'Location' },
+  { id: 'mariages', label: 'Mariages', path: '/mariages' },
+  { id: 'prives', label: 'Événements privés', path: '/evenements-prives' },
+  { id: 'professionnels', label: 'Événements professionnels', path: '/evenements-professionnels' },
+  { id: 'animations', label: 'Animations', path: '/animations' },
+  { id: 'decoration', label: 'Décoration & fleurs', path: '/decoration-fleurs' },
+  { id: 'location', label: 'Location', path: '/location' },
 ] as const
 
 export type OfferCategory = (typeof offerCategories)[number]['id']

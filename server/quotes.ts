@@ -1,8 +1,11 @@
 import { createHash } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { offers } from '../src/content/offers.ts'
+import { contactReasons } from '../src/content/reasons.ts'
 
+/** Une demande de devis, ou un message (reason rempli, offer vide). */
 export type Quote = {
+  reason: string
   name: string
   email: string
   phone: string
@@ -18,7 +21,8 @@ export type DeliverQuote = (quote: Quote, reference: string) => Promise<'sent' |
 
 const maxBodyBytes = 16_384
 const fieldLimits = {
-  name: 100, email: 254, phone: 35, offer: 64, date: 10, city: 120, guests: 6, message: 2400,
+  reason: 32,
+   name: 100, email: 254, phone: 35, offer: 64, date: 10, city: 120, guests: 6, message: 2400,
 } as const
 
 function getQuote(input: unknown): Quote | null {
@@ -33,7 +37,9 @@ function getQuote(input: unknown): Quote | null {
   }
 
   if (!quote.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quote.email) || !quote.message) return null
-  if (quote.offer !== 'autre' && !offers.some((offer) => offer.id === quote.offer)) return null
+  if (quote.reason) {
+    if (!contactReasons.some((reason) => reason.id === quote.reason) || quote.offer) return null
+  } else if (quote.offer !== 'autre' && !offers.some((offer) => offer.id === quote.offer)) return null
   if (quote.guests && (!/^\d+$/.test(quote.guests) || Number(quote.guests) < 1)) return null
   if (quote.date) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(quote.date)) return null
@@ -113,18 +119,24 @@ export function quoteMailer(env: Record<string, string | undefined>): DeliverQuo
   if (!apiKey || !from || !to) return undefined
 
   return async (quote, reference) => {
+    const reason = contactReasons.find((entry) => entry.id === quote.reason)?.label
     const offer = offers.find((entry) => entry.id === quote.offer)?.title ?? 'Autre demande'
     const text = [
       `Nom : ${quote.name}`,
       `E-mail : ${quote.email}`,
       `Téléphone : ${quote.phone || '—'}`,
-      `Prestation : ${offer}`,
-      `Date : ${quote.date || 'À définir'}`,
-      `Ville : ${quote.city || 'À définir'}`,
-      `Nombre d’invités : ${quote.guests || 'À définir'}`,
+      ...(reason
+        ? [`Raison : ${reason}`]
+        : [
+            `Prestation : ${offer}`,
+            `Date : ${quote.date || 'À définir'}`,
+            `Ville : ${quote.city || 'À définir'}`,
+            `Nombre d’invités : ${quote.guests || 'À définir'}`,
+          ]),
       '',
       quote.message,
     ].join('\n')
+    const subject = reason ? `Message du site — ${reason}` : `Demande de devis — ${offer}`
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -134,7 +146,7 @@ export function quoteMailer(env: Record<string, string | undefined>): DeliverQuo
         'Content-Type': 'application/json',
         'Idempotency-Key': `yna-devis/${reference}`,
       },
-      body: JSON.stringify({ from, to: [to], reply_to: quote.email, subject: `Demande de devis — ${offer}`, text }),
+      body: JSON.stringify({ from, to: [to], reply_to: quote.email, subject, text }),
     })
     if (!response.ok) throw new Error('Échec de l’envoi du devis')
     return 'sent'
