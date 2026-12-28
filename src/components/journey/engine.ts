@@ -178,7 +178,7 @@ const SCREEN_VS = `#version 300 es
 const SCREEN_FS = `#version 300 es
   precision highp float;
   uniform sampler2D tA, tB, tAir; uniform float uRelay, uRush, uAspect, uTime, uOpen, uVeil, uSun; uniform vec2 uCentre; in vec2 vUv; out vec4 o; ${NOISE}
-  float ragged(vec2 m, float level, float reach) { return length(m) / reach * 1.26 + cloud(m * 3.2 + 4.7) * 0.62 - mix(0.12, 1.62, level); }
+  float ragged(vec2 m, float level, float reach) { return length(m) / reach * 1.26 + cloud(m * 3.2 + 4.7) * 0.62 - mix(0.12, 1.95, level); }
   vec3 look(vec2 uv, float show) { vec3 a = texture(tA, uv).rgb; return show > 0.0 ? mix(a, texture(tB, uv).rgb, show) : a; }
   void main() {
     vec2 m = (vUv - uCentre) * vec2(uAspect, 1.0), d = vUv - uCentre;

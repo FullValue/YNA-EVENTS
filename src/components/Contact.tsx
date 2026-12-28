@@ -1,6 +1,7 @@
 import { contact, links } from '../content/site'
 import { accent } from '../lib/accent'
 import { ContactForm } from './ContactForm'
+import { Petals } from './Petals'
 import { QuoteLink } from './QuoteLink'
 import { WhatsAppIcon } from './WhatsAppButton'
 
@@ -33,7 +34,8 @@ export function Contact({ variant = 'section' }: Props) {
   return (
     <section id="contact" className={`contact contact--${variant}`} aria-labelledby="contact-title">
       <div className="wrap">
-        <div className="contact__panel">
+        <div className="contact__panel" data-panel={page ? undefined : ''}>
+          {!page && <Petals density={4.4} />}
           <H id="contact-title" className="head__title" data-reveal="lines">{accent(contact.title)}</H>
           <p className="head__intro" data-reveal="rise">{contact.text}</p>
           {!page && (

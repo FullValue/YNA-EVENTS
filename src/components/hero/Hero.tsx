@@ -87,7 +87,7 @@ export function Hero({ variant, reducedMotion }: Props) {
       state.velocity = velocity
       state.time += dt
       texts(current)
-      if (current >= 1 && before >= 1) return   // tout est blanc : plus rien à dessiner
+      if (current >= 0.9999 && before >= 0.9999 && state.open === 1) return   // tout est blanc : plus rien à dessiner
       journey.render(state)
       journey.pace(delta)
     }

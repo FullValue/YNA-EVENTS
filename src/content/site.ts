@@ -111,7 +111,7 @@ export const prestations = {
   eyebrow: 'Prestations',
   title: 'De l’idée à *l’installation.*',
   intro:
-    'Un seul interlocuteur pour imaginer votre réception, la préparer et la mettre en place le jour venu.',
+    'Un seul interlocuteur pour *imaginer* votre réception, la *préparer* et la *mettre en place* le jour venu.',
   services: [
     {
       id: 'organisation',
