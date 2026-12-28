@@ -9,7 +9,6 @@ import { onIntro } from './intro'
  *   data-write           une phrase s'écrit avec le défilement (components/Statement.tsx)
  *   data-panel           un grand bloc s'ouvre en entrant dans l'écran
  *   data-grow            une photo s'ouvre jusqu'aux bords de l'écran
- *   data-spotlight       dans une liste, la ligne au milieu de l'écran s'allume
  *   data-progress        --progress suit l'avancée dans la section (0 à 1)
  * À appeler dans un contexte GSAP (useGSAP) pour que tout soit nettoyé au démontage.
  */
@@ -90,12 +89,6 @@ export function setupReveals(root: HTMLElement) {
     const grow = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 12%', scrub: 0.4 } })
     grow.fromTo(el, { clipPath: () => `inset(0% ${window.innerWidth < 900 ? 5 : 13}% 0% round 28px)` }, { clipPath: 'inset(0% 0% 0% round 0px)' }, 0)
     if (image) grow.fromTo(image, { scale: 1.18 }, { scale: 1 }, 0)
-  }
-
-  for (const list of all('[data-spotlight]')) {
-    for (const item of gsap.utils.toArray<HTMLElement>(list.children)) {
-      ScrollTrigger.create({ trigger: item, start: 'top 58%', end: 'bottom 58%', toggleClass: 'is-lit' })
-    }
   }
 
   for (const el of all('[data-progress]')) {

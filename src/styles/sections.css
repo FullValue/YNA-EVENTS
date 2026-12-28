@@ -814,34 +814,6 @@
   }
 }
 
-/* ---------- Occasions ---------- */
-.occasions {
-  padding-block: clamp(5rem, 10vw, 9rem);
-}
-
-.occasions__list {
-  display: grid;
-  justify-items: center;
-  margin-top: clamp(2.5rem, 6vw, 5rem);
-}
-
-.occasions__list a {
-  display: block;
-  padding-block: clamp(0.6rem, 1.3vw, 1.1rem);
-  font-weight: 600;
-  font-size: clamp(1.45rem, 3.7vw, 3.3rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  text-align: center;
-  text-decoration: none;
-  color: #928a98;
-  transition: color 0.45s var(--ease-out);
-}
-
-.occasions__list .is-lit a {
-  color: var(--ink);
-}
-
 /* ---------- Déroulé ---------- */
 .process {
   padding-block: clamp(4rem, 8vw, 7rem);
@@ -1067,14 +1039,6 @@
 
   .bento__link:hover .bento__go {
     transform: rotate(90deg);
-  }
-
-  .occasions__list:hover a {
-    color: #928a98;
-  }
-
-  .occasions__list a:hover {
-    color: var(--plum);
   }
 
   .contact__ways a:hover {

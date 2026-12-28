@@ -137,12 +137,6 @@ export const prestations = {
   occasions: {
     eyebrow: 'Les occasions',
     lead: 'Chaque célébration a son rythme et *son décor.*',
-    items: [
-      'Mariages et fiançailles',
-      'Anniversaires, baptêmes et fêtes de naissance',
-      'EVJF, fêtes de henné et cérémonies traditionnelles',
-      'Réceptions privées, inaugurations et pots de départ',
-    ],
     cta: 'Parlez-nous de la vôtre',
   },
   more: { label: 'Voir toutes les prestations', to: '/prestations' },

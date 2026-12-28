@@ -1,0 +1,221 @@
+/* ---------- Une occasion à la fois ---------- */
+.occasions {
+  height: calc(100vh + (var(--count) - 1) * 62vh);
+  height: calc(100lvh + (var(--count) - 1) * 62lvh);
+}
+
+.occasions__pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(1.1rem, 3svh, 2.2rem);
+  height: 100vh;
+  height: 100svh;
+  padding-block: calc(var(--nav-h) + clamp(0.6rem, 2.4svh, 1.8rem)) clamp(1rem, 3svh, 2rem);
+}
+
+.occasions .head__title {
+  max-width: none;
+  font-size: clamp(1.9rem, min(4vw, 6.4svh), 3.7rem);
+  text-align: center;
+}
+
+.occasions__frame {
+  min-height: 0;
+}
+
+.occasions__stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #fffaf3;
+}
+
+.occasion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;   /* seul le lien de l'occasion en place se clique */
+}
+
+.occasion:not(:first-child) {
+  visibility: hidden;
+}
+
+.occasion a {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.occasion[data-active] a {
+  pointer-events: auto;
+}
+
+.occasion a:focus-visible {
+  outline: 3px solid #fffaf3;
+  outline-offset: -10px;
+  border-radius: var(--radius);
+}
+
+.occasion__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.occasion__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.occasion__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(24, 15, 18, 0.82), rgba(24, 15, 18, 0.34) 46%, rgba(24, 15, 18, 0.06) 78%);
+}
+
+.occasions__lead,
+.occasion__word {
+  position: absolute;
+  left: clamp(1.3rem, 3.6vw, 3.4rem);
+}
+
+.occasions__lead {
+  bottom: calc(clamp(3.2rem, 8svh, 5rem) + 1.02 * var(--word));
+  font-weight: 600;
+  font-size: calc(var(--word) * 0.42);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+
+.occasions__stage {
+  --word: clamp(3.3rem, min(11.6vw, 24svh), 11rem);
+}
+
+/* Le mot : un cache par ligne, chaque lettre y monte puis en sort. */
+.occasion__word {
+  bottom: clamp(2.7rem, 7svh, 4.3rem);
+  display: flex;
+  overflow: hidden;
+  padding: 0.1em 0.2em 0.16em 0.06em;
+  margin-left: -0.06em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--word);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.occasion__word > span {
+  display: flex;
+}
+
+.occasion__word i {
+  display: inline-block;
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+.occasions .occasions__go {
+  top: clamp(1.2rem, 2.4vw, 2rem);
+  right: clamp(1.2rem, 2.4vw, 2rem);
+  bottom: auto;
+  width: clamp(2.6rem, 4vw, 3.4rem);
+  height: clamp(2.6rem, 4vw, 3.4rem);
+  pointer-events: none;
+}
+
+.occasions__marks {
+  position: absolute;
+  left: clamp(1.3rem, 3.6vw, 3.4rem);
+  right: clamp(4.6rem, 7vw, 6rem);   /* laisse la place du bouton WhatsApp */
+  bottom: clamp(1.2rem, 3.4svh, 2rem);
+  display: flex;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.occasions__marks i {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 250, 243, 0.32);
+}
+
+.occasions__marks i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fffaf3;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+@media (max-width: 759px) {
+  .occasions__stage {
+    --word: clamp(2.3rem, 12.7vw, 5rem);
+  }
+}
+
+/* Mouvement réduit : des tuiles, sans scène. */
+@media (prefers-reduced-motion: reduce) {
+  .occasions {
+    height: auto;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .occasions__pin {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+
+  .occasions__stage {
+    --word: clamp(1.8rem, 3vw, 2.6rem);
+    height: auto;
+    background: none;
+  }
+
+  .occasions__stage ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .occasion,
+  .occasion:not(:first-child) {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .occasion a {
+    pointer-events: auto;
+  }
+
+  .occasion__word {
+    left: 1.2rem;
+    bottom: 1rem;
+  }
+
+  .occasions__lead,
+  .occasions .occasions__go,
+  .occasions__marks {
+    display: none;
+  }
+}
